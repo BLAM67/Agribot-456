@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blam AgriBot Smart</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#eef7ee;
+}
+
+header{
+    background:#1b5e20;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.container{
+    padding:15px;
+}
+
+.chat-box{
+    height:350px;
+    overflow-y:auto;
+    background:white;
+    padding:10px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+.message{
+    margin:6px 0;
+    padding:8px 10px;
+    border-radius:8px;
+    max-width:80%;
+}
+
+.user{
+    background:#a5d6a7;
+    margin-left:auto;
+}
+
+.bot{
+    background:#c8e6c9;
+}
+
+.input-area{
+    margin-top:10px;
+    display:flex;
+}
+
+input{
+    flex:1;
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-left:5px;
+    padding:8px 12px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌾 Blam AgriBot – Smart Assistant</header>
+
+<div class="container">
+
+<div class="chat-box" id="chatBox">
+<div class="message bot">
+Hello farmer 👋 Ask me about crops, livestock, fertilizer, pests, irrigation, or soil management.
+</div>
+</div>
+
+<div class="input-area">
+<input type="text" id="userInput" placeholder="Ask your farming question...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+const knowledgeBase = [
+{
+    keywords: ["maize","corn"],
+    answer: "Maize production tips:\n• Use certified hybrid seed\n• Spacing: 75cm x 25cm\n• Apply NPK at planting\n• Top dress with Urea at knee height\n• Control weeds early"
+},
+{
+    keywords: ["fertilizer","manure"],
+    answer: "Fertilizer advice:\n• Apply basal fertilizer at planting\n• Top dress after 3-4 weeks\n• Use soil testing for best results\n• Avoid applying before heavy rains"
+},
+{
+    keywords: ["pest","armyworm","insect"],
+    answer: "Pest control:\n• Scout your field weekly\n• Use recommended pesticides\n• Practice crop rotation\n• Remove infected plants"
+},
+{
+    keywords: ["tomato"],
+    answer: "Tomato farming:\n• Start in nursery bed\n• Transplant healthy seedlings\n• Stake plants\n• Control blight early"
+},
+{
+    keywords: ["chicken","poultry"],
+    answer: "Poultry management:\n• Clean water daily\n• Balanced feed\n• Vaccinate on schedule\n• Proper ventilation"
+},
+{
+    keywords: ["goat"],
+    answer: "Goat management:\n• Good pasture\n• Deworm regularly\n• Provide minerals\n• Vaccinate against diseases"
+},
+{
+    keywords: ["soil"],
+    answer: "Soil management:\n• Practice crop rotation\n• Add organic manure\n• Avoid soil erosion\n• Test soil pH regularly"
+},
+{
+    keywords: ["irrigation","water"],
+    answer: "Irrigation advice:\n• Water early morning or evening\n• Avoid waterlogging\n• Use drip irrigation if possible\n• Mulch to conserve moisture"
+}
+];
+
+function sendMessage(){
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if(text === "") return;
+
+    addMessage(text,"user");
+
+    const response = generateResponse(text.toLowerCase());
+
+    setTimeout(()=>{
+        addMessage(response,"bot");
+    },500);
+
+    input.value="";
+}
+
+function addMessage(text,type){
+    const msg=document.createElement("div");
+    msg.className="message "+type;
+    msg.innerText=text;
+    document.getElementById("chatBox").appendChild(msg);
+    document.getElementById("chatBox").scrollTop=
+    document.getElementById("chatBox").scrollHeight;
+}
+
+function generateResponse(input){
+    for(let item of knowledgeBase){
+        for(let word of item.keywords){
+            if(input.includes(word)){
+                return item.answer;
+            }
+        }
+    }
+    return "I am still learning. Please ask about crops, livestock, fertilizer, irrigation, soil, or pests.";
+}
+
+</script>
+
+</body>
+</html>
